@@ -89,9 +89,9 @@ svg text{font-size:9px;fill:var(--mute)}
   </section>
 </main>
 <script>
-const E=[["食費",0],["日用品",0],["衣服",0],["美容",0],["交際費",0],["医療費",0],["教育費",0],["光熱費",1],["交通費",1],["住居費",1],["部活",0],["旅行",0]],
+const E=[["食費",0],["日用品",0],["衣服",0],["美容",0],["交際費",0],["医療費",0],["教育費",0],["光熱費",1],["交通費",1],["住居費",1],["部活",0],["旅行",0],["サブスク",1]],
 I=["バイト代","仕送り","奨学金"],$=s=>document.querySelector(s),K="kakeibo-v1",
-pad=m=>String(m).padStart(2,"0"),col=i=>"hsl("+(i*30+200)+" 55% 55%)";
+pad=m=>String(m).padStart(2,"0"),col=i=>"hsl("+(i*27+200)+" 55% 55%)";
 let S={open:0,m:{}},d=new Date(),ym=d.getFullYear()+"-"+pad(d.getMonth()+1);
 try{const t=JSON.parse(localStorage.getItem(K));if(t&&t.m)S=t}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
@@ -155,7 +155,7 @@ function draw(){
   $("#k2").textContent=yen(c?c.p[c.p.length-1]:S.open);
   $("#k3").textContent=pct(fixed,inc);
   $("#k4").textContent=exp>0?E[mi][0]+" "+yen(ev[mi]):"—";
-  $("#k5").textContent=inc>0?"収入の内訳: "+I.map((x,j)=>x+" "+pct(num(r.i[j]),inc)).join(" / "):"固定費は住居費・光熱費・交通費で計算しています。";
+  $("#k5").textContent=inc>0?"収入の内訳: "+I.map((x,j)=>x+" "+pct(num(r.i[j]),inc)).join(" / "):"固定費は住居費・光熱費・交通費・サブスクで計算しています。";
   $("#pie").innerHTML=donut(ev);
   $("#legend").innerHTML=ev.map((v,i)=>[v,i]).filter(a=>a[0]>0).sort((a,b)=>b[0]-a[0]).map(([v,i])=>`<div class="leg"><i style="background:${col(i)}"></i>${E[i][0]}<em>${pct(v,exp)} ・ ${yen(v)}</em></div>`).join("");
   const y=ym.slice(0,4);$("#bt").textContent=y+"年の月別の収入と支出";$("#bar").innerHTML=bars(y);
